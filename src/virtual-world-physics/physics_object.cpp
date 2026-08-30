@@ -10,18 +10,28 @@ glm::mat4 PhysicsObject::GetModelMatrix() const {
 }
 
 void PhysicsObject::UpdateBoundingVolume() {
-  // TODO
+	boundingVolume.center = position;
+	boundingVolume.sizes = scale * 0.5f;
 }
 
 void PhysicsObject::ApplyForce(const glm::vec3 &force) {
-  // TODO
+	if (isStatic != 0) 
+		return;
+	acceleration += force / mass;
 }
 
 void PhysicsObject::ApplyImpulse(const glm::vec3 &impulse) {
-  // TODO
+	if (isStatic != 0)
+		return;
+	velocity += impulse / mass;
 }
 
 void PhysicsObject::Integrate(float deltaTime) {
-  // TODO
+	if (isStatic != 0) 
+		return;
+	velocity += acceleration * deltaTime;
+	position += velocity * deltaTime;
+
+	acceleration = glm::vec3(0.0f);
 }
 } // namespace physics

@@ -3,6 +3,7 @@
 #include <cstddef>
 #include <vector>
 #include <glm/glm.hpp>
+#include <cuda_runtime.h>
 
 #include "physics_object.h"
 
@@ -18,15 +19,20 @@ namespace physics {
 
 	class GPUCollisionDetector {
 	public:
-		GPUCollisionDetector() = default;
-		~GPUCollisionDetector() = default;
+		GPUCollisionDetector();
+		~GPUCollisionDetector();
 
-		bool Initialize() { return false; }
-
-		std::vector<CollisionInfo> DetectCollisions(const std::vector<PhysicsObject>& objects) { return {}; } // TODO: implement in physics_gpu_cuda.cu
+		bool Initialize();
+		std::vector<CollisionInfo> DetectCollisions(const std::vector<PhysicsObject>& objects);
 
 	private:
 		bool m_initialized{ false };
+		float3* d_positions{ nullptr };
+		float3* d_sizes{ nullptr };
+		int* d_pairCount{ nullptr };
+		void* d_pairsBuffer{ nullptr };
+		size_t m_capacity{ 0 };
+		int    m_pairCapacity{ 0 };
 	};
 
 } // namespace physics

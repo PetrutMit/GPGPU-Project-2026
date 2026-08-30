@@ -5,30 +5,28 @@
 #include <glm/glm.hpp>
 
 namespace physics {
-/**
- * Encapsulates the properties and state of a physical object in the simulation.
- */
+
 struct PhysicsObject {
-  // Transform data
+  // date transformabile
   glm::vec3 position;
   glm::vec3 velocity;
   glm::vec3 acceleration;
 
-  // Physical properties
+  // proprietati fizice
   float mass;
   float friction;
   float restitution;
-  // If true, object doesn't move. Think where you may need this.
+  // Daca este adevarat, obiectul nu se misca.
   bool isStatic;
 
-  // Visual properties
+  // Proprietati vizuale
   glm::vec3 color;
   glm::vec3 scale;
 
-  // Bounding volume
+  // volum de delimitare pentru detectarea coliziunilor
   bounding_volume_t boundingVolume;
 
-  // Mesh reference
+  // referinta la mesh-ul asociat obiectului fizic
   Mesh *mesh;
 
 public:

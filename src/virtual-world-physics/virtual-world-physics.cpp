@@ -104,6 +104,7 @@ void VirtualWorldPhysics::Update(float deltaTimeSeconds) {
   if (!boxMatrices.empty()) {
     RenderInstancedMesh(meshes["proc_box"], shaders["InstancedFlatPhong"], boxMatrices, boxColors, boxMaterial);
   }
+ 
 }
 
 void VirtualWorldPhysics::FrameEnd() { RenderStats(); }
@@ -368,7 +369,7 @@ void VirtualWorldPhysics::RenderInstancedMesh(
     glEnableVertexAttribArray(3 + i);
     glVertexAttribPointer(3 + i, 4, GL_FLOAT, GL_FALSE, sizeof(glm::mat4),
                           (void *)(sizeof(glm::vec4) * i));
-    glVertexAttribDivisor(3 + i, 1); // Advance once per instance
+    glVertexAttribDivisor(3 + i, 1); 
   }
 
   glBindBuffer(GL_ARRAY_BUFFER, instanceVBO_color);
@@ -377,7 +378,7 @@ void VirtualWorldPhysics::RenderInstancedMesh(
 
   glEnableVertexAttribArray(7);
   glVertexAttribPointer(7, 3, GL_FLOAT, GL_FALSE, sizeof(glm::vec3), (void *)0);
-  glVertexAttribDivisor(7, 1); // Advance once per instance
+  glVertexAttribDivisor(7, 1);
 
   glDrawElementsInstanced(mesh->GetDrawMode(),
                           static_cast<int>(mesh->indices.size()),
@@ -391,14 +392,11 @@ void VirtualWorldPhysics::RenderInstancedMesh(
   glBindVertexArray(0);
 }
 
-/*
- *  These are callback functions. To find more about callbacks and
- *  how they behave, see `input_controller.h`.
- */
+
 
 void VirtualWorldPhysics::OnInputUpdate(float deltaTime, int mods) {
-  // No custom camera movement; free-fly camera controls are handled by
-  // gfxc::SimpleScene's default input handling.
+  // free-fly camera
+
 }
 
 void VirtualWorldPhysics::OnKeyPress(int key, int mods) {

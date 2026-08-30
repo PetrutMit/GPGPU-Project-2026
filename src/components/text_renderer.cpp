@@ -134,7 +134,7 @@ void gfxc::TextRenderer::RenderText(std::string text, GLfloat x, GLfloat y, GLfl
         CheckOpenGLError();
     }
 
-    // TODO(developer): Update this class
+    
     int loc_text_color = glGetUniformLocation(this->m_textShader->program, "textColor");
     glUniform3f(loc_text_color, color.r, color.g, color.b);
 
